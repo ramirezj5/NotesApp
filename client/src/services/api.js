@@ -12,8 +12,13 @@ export async function request(path, options = {}) {
   return res.status === 204 ? null : res.json()
 }
 
-// add resource functions here, e.g.:
-// export const thingsApi = {
-//   getAll: () => request('/things'),
-//   create: (data) => request('/things', { method: 'POST', body: JSON.stringify(data) }),
-// }
+export const notesApi = {
+  getAll: (filterTitle) => {
+    const path = filterTitle ? `/notes?filterTitle=${encodeURIComponent(filterTitle)}` : '/notes'
+    return request(path)
+  },
+  getById: (id) => request(`/notes/${id}`),
+  create: (data) => request('/notes', { method: 'POST', body: JSON.stringify(data) }),
+  update: (id, data) => request(`/notes/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  remove: (id) => request(`/notes/${id}`, { method: 'DELETE' }),
+}

@@ -1,6 +1,8 @@
 class InMemoryDB {
   constructor() {
+    // relates to the collections in the database
     this._store = {}
+    // related to the id for the collection
     this._counters = {}
   }
 
